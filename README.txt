@@ -1,17 +1,18 @@
-AHAD RENT-A-CAR BILL MAKER — COMPLETE V5
+AHAD BILL MAKER
 
-GitHub Pages upload:
+GitHub Pages / PWA upload package.
+
+Files:
+- index.html: billing app
+- manifest.json: app name and install settings
+- sw.js: offline cache / service worker
+- icons/: circular app icons (192px and 512px)
+
+GitHub upload:
 1. Extract this ZIP.
-2. Upload/replace ALL included items at the repository root:
-   index.html
-   manifest.json
-   sw.js
-   icons/ (icon-192.png and icon-512.png)
-3. Commit changes.
-4. Open the GitHub Pages URL and refresh. If an older app is installed,
-   close it fully and reopen it after the update.
+2. Upload all files and the icons folder to the root of your Ahad-Rent-A-Car repository.
+3. Replace existing files when asked and commit changes.
+4. Open GitHub Pages and refresh the website. If an old version appears, clear the browser site cache or reopen after a short wait.
 
-The upper Ref and Date labels are intentionally blank.
-Only the bill table fields and In words are editable.
-The PDF print layout is fixed to one A4 page; the footer line and footer
-caption are grouped together inside the page.
+Installed app name: AHAD BILL MAKER
+Business name on bill: AHAD RENT-A-CAR
