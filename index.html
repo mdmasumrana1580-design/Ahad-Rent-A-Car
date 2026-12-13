@@ -27,13 +27,13 @@ body{margin:0;background:#edf1f7}
 .preview-title{font-size:12px;font-weight:700;color:#344054;margin:0 0 6px}
 .paper{width:210mm;height:297mm;margin:0 auto;position:relative;background:#fff;color:#000;font-family:"Times New Roman",Times,serif;font-weight:400;overflow:hidden;box-shadow:0 3px 18px #17203318}
 .paper-inner{position:absolute;inset:0;padding:15mm 20mm 0}
-.company{text-align:center;color:#174b9b;font-size:27pt;font-weight:bold;line-height:1.04;letter-spacing:.15px}
+.company{text-align:center;color:#174b9b;font-size:27pt;font-weight:700;line-height:1.04;letter-spacing:.15px}
 .address{text-align:center;font-size:12pt;line-height:1.12;margin-top:1.5mm}
 .email{text-align:center;font-size:11.5pt;line-height:1.12}
 .email u{color:#174b9b}
-.mobile{text-align:center;font-size:12pt;font-weight:bold;line-height:1.12}
+.mobile{font-weight:700;text-align:center;font-size:12pt;font-weight:bold;line-height:1.12}
 .header-rule{height:0;border:0;border-top:1.5pt solid #3972c4;margin:0}
-.refdate{height:5mm;display:flex;justify-content:space-between;align-items:flex-start;font-size:11pt;line-height:1}
+.refdate{height:5mm;display:flex;justify-content:space-between;align-items:flex-start;padding-left:18mm;padding-right:25mm;font-size:11pt;line-height:1}
 .bill-title{text-align:center;font-size:21pt;font-weight:bold;text-decoration:underline;margin-top:14mm}
 .recipient{font-size:16pt;line-height:1.22;margin-top:0;white-space:pre-line}
 .subject{font-size:16pt;margin-top:7mm;margin-bottom:5mm}
@@ -57,7 +57,7 @@ body{margin:0;background:#edf1f7}
 .bill-table .total-label{text-align:right!important;font-weight:700}
 .words{text-align:center;font-size:15pt;margin-top:4mm;min-height:7mm}
 .signature{position:absolute;right:12mm;top:207mm;width:67mm;font-size:16pt;line-height:1.2;text-align:left}
-.faith{text-align:right;margin-bottom:13mm}
+.faith{text-align:left;margin-bottom:13mm}
 .sign-name{font-weight:bold;text-align:left}.signature>div:not(.faith){text-align:left}
 .footer-block{position:absolute;left:20mm;right:20mm;bottom:8mm;height:9mm;text-align:center}
 .footer-line{border:0;border-top:1.5pt solid #3972c4;margin:0 0 1.2mm}
@@ -114,8 +114,11 @@ body{margin:0;background:#edf1f7}
  .bill-table .blankrow td{height:6mm!important}
  .bill-table .totalrow td{height:12.5mm!important}
  .words{font-size:15pt!important;margin-top:4mm!important}
- .signature{top:207mm!important;right:12mm!important;width:67mm!important;font-size:16pt!important;text-align:right!important}
- .faith{text-align:right!important}.signature>div:not(.faith){text-align:left!important}
+ .signature{top:207mm!important;right:12mm!important;width:67mm!important;font-size:16pt!important;text-align:left!important}
+ .signature .faith,.signature .sign-name,.signature>div:not(.faith){text-align:left!important}
+ .company,.mobile,.bill-title,.subject b,.bill-table th,.bill-table .total-label,.sign-name{font-weight:700!important}
+ .refdate{padding-left:18mm!important;padding-right:25mm!important}
+ .paper,.paper *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
  .footer-block{left:20mm!important;right:20mm!important;bottom:8mm!important;height:9mm!important}
  .footer-text{font-size:10pt!important}
 }
