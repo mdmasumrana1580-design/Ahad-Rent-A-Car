@@ -1,5 +1,5 @@
-const CACHE_NAME = "ahad-rent-a-car-v5";
-const CORE = ["./", "./index.html", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png"];
+const CACHE_NAME = "ahad-rent-a-car-v6";
+const CORE = ["./","./index.html","./manifest.json","./icons/icon-192.png","./icons/icon-512.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });
