@@ -2,60 +2,72 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#174b9b">
-<title>AHAD RENT-A-CAR - Bill Maker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e559e">
+<meta name="description" content="AHAD RENT-A-CAR Bill Maker">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/icon-192.png">
+<title>AHAD RENT-A-CAR — Bill Maker</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#edf1f7;color:#172033;font-family:Arial,sans-serif}
-header{background:#1e559e;color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-header h1{font:18px Georgia,serif;margin:0}header p{font:10px Arial;margin:4px 0 0;color:#dce8fa}
-.actions{display:flex;gap:7px}.btn{border:0;border-radius:6px;padding:9px 12px;font-weight:bold;cursor:pointer;background:#fff;color:#174b9b}
-.workspace{display:grid;grid-template-columns:280px minmax(0,1fr);gap:14px;max-width:1200px;margin:14px auto;padding:0 12px;align-items:start}
-.editor{background:#fff;border:1px solid #dce2ec;border-radius:10px;padding:14px;display:grid;gap:11px}
-.editor h2{font-size:14px;margin:0 0 2px;color:#26354b}
-.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:5px;color:#475467}
-.field input,.field textarea{width:100%;border:1px solid #cfd8e6;border-radius:6px;padding:8px;font:13px Arial,sans-serif;background:white}
-.field textarea{height:68px;resize:vertical}
+:root{font-family:Arial,sans-serif;color:#172033;background:#edf1f7}
+body{margin:0;background:#edf1f7}
+.topbar{min-height:66px;background:#1e559e;color:#fff;padding:11px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand-title{font:18px Georgia,serif;margin:0}
+.brand-subtitle{font-size:10px;margin:4px 0 0;color:#e1eafa}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.btn{border:0;border-radius:6px;padding:9px 12px;background:#fff;color:#174b9b;font-weight:700;font-size:12px;cursor:pointer}
+.layout{max-width:1200px;margin:14px auto;padding:0 12px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:14px;align-items:start}
+.editor{background:#fff;border:1px solid #dce2ec;border-radius:10px;padding:14px;display:grid;gap:10px}
+.editor h2{font-size:14px;margin:0 0 2px}
+.field label{display:block;font-size:12px;font-weight:700;margin:0 0 5px;color:#475467}
+.field input,.field textarea{width:100%;border:1px solid #cfd8e6;border-radius:6px;padding:8px;font:13px Arial;background:#fff;color:#172033}
+.field textarea{height:70px;resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.preview-title{font-size:12px;font-weight:bold;color:#344054;margin:0 0 6px}
-.paper{width:210mm;height:297mm;margin:0 auto;background:#fff;position:relative;box-shadow:0 3px 18px #17203318;color:#000;font-family:"Times New Roman",Times,serif;overflow:hidden}
-.paper-inner{position:absolute;inset:0;padding:15mm 23mm 0}
+.preview-title{font-size:12px;font-weight:700;color:#344054;margin:0 0 6px}
+.paper{width:210mm;height:297mm;margin:0 auto;position:relative;background:#fff;color:#000;font-family:"Times New Roman",Times,serif;overflow:hidden;box-shadow:0 3px 18px #17203318}
+.paper-inner{position:absolute;inset:0;padding:15mm 20mm 0}
 .company{text-align:center;color:#174b9b;font-size:27pt;font-weight:bold;line-height:1.04;letter-spacing:.15px}
 .address{text-align:center;font-size:12pt;line-height:1.12;margin-top:1.5mm}
 .email{text-align:center;font-size:11.5pt;line-height:1.12}
 .email u{color:#174b9b}
 .mobile{text-align:center;font-size:12pt;font-weight:bold;line-height:1.12}
-.rule{height:0;border:0;border-top:1.5pt solid #3972c4;margin:0}
+.header-rule{height:0;border:0;border-top:1.5pt solid #3972c4;margin:0}
 .refdate{height:5mm;display:flex;justify-content:space-between;align-items:flex-start;font-size:11pt;line-height:1}
 .bill-title{text-align:center;font-size:21pt;font-weight:bold;text-decoration:underline;margin-top:14mm}
 .recipient{font-size:16pt;line-height:1.22;margin-top:0;white-space:pre-line}
 .subject{font-size:16pt;margin-top:7mm;margin-bottom:5mm}
 .subject b{text-decoration:underline}
-table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:14pt}
-th,td{border:1px solid #222;padding:2px 5px;vertical-align:top}
-th{text-align:center;font-weight:bold;line-height:1.1;height:12.5mm}
-th:nth-child(1){width:7%}th:nth-child(2){width:33%}th:nth-child(3){width:19%}th:nth-child(4){width:16%}th:nth-child(5){width:10%}th:nth-child(6){width:15%}
-tr.mainrow td{height:24.5mm}
-td:first-child{text-align:left}
-td.desc{white-space:pre-wrap;overflow-wrap:anywhere}
-td.date,td.rate,td.day{text-align:center}
-td.taka{text-align:right;white-space:nowrap}
-tr.blankrow td{height:6mm;padding:0}
-tr.totalrow td{height:12.5mm;vertical-align:middle}
-.total-label{text-align:right!important;font-weight:bold}
+.bill-table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:14pt}
+.bill-table th,.bill-table td{border:1px solid #222;padding:2px 5px;vertical-align:top}
+.bill-table th{text-align:center;font-weight:400;line-height:1.1;height:12.5mm}
+.bill-table th:nth-child(1){width:7%}
+.bill-table th:nth-child(2){width:33%}
+.bill-table th:nth-child(3){width:19%}
+.bill-table th:nth-child(4){width:16%}
+.bill-table th:nth-child(5){width:10%}
+.bill-table th:nth-child(6){width:15%}
+.bill-table .mainrow td{height:24.5mm}
+.bill-table td:first-child{text-align:left}
+.bill-table td.desc{white-space:pre-wrap;overflow-wrap:anywhere}
+.bill-table td.date,.bill-table td.rate,.bill-table td.day{text-align:center}
+.bill-table td.taka{text-align:right;white-space:nowrap}
+.bill-table .blankrow td{height:6mm;padding:0}
+.bill-table .totalrow td{height:12.5mm;vertical-align:middle}
+.bill-table .total-label{text-align:right!important;font-weight:400}
 .words{text-align:center;font-size:15pt;margin-top:4mm;min-height:7mm}
-.signature{position:absolute;right:23mm;top:207mm;width:67mm;font-size:16pt;line-height:1.2}
+.signature{position:absolute;right:20mm;top:207mm;width:67mm;font-size:16pt;line-height:1.2}
 .faith{text-align:right;margin-bottom:13mm}
 .sign-name{font-weight:bold}
-.bottom-rule{position:absolute;left:20mm;right:20mm;bottom:15mm;border:0;border-top:1.5pt solid #3972c4}
-.footer{position:absolute;left:20mm;right:20mm;bottom:11mm;text-align:center;font-size:10pt}
+.footer-block{position:absolute;left:20mm;right:20mm;bottom:8mm;height:9mm;text-align:center}
+.footer-line{border:0;border-top:1.5pt solid #3972c4;margin:0 0 1.2mm}
+.footer-text{font-size:10pt;line-height:1.1}
 @media(max-width:900px){
- .workspace{grid-template-columns:1fr}
+ .layout{grid-template-columns:1fr}
  .editor{grid-template-columns:1fr 1fr}
  .editor h2{grid-column:1/-1}
- .paper{width:100%;height:auto;aspect-ratio:210/297;box-shadow:0 2px 12px #17203318}
- .paper-inner{padding:7.14% 10.95% 0}
+ .paper{width:100%;height:auto;aspect-ratio:210/297}
+ .paper-inner{padding:7.14% 9.52% 0}
  .company{font-size:clamp(18px,5.1vw,36px)}
  .address{font-size:clamp(8px,2.25vw,16px)}
  .email,.mobile{font-size:clamp(7px,2.15vw,15px)}
@@ -63,44 +75,62 @@ tr.totalrow td{height:12.5mm;vertical-align:middle}
  .bill-title{font-size:clamp(14px,4vw,28px);margin-top:4.7%}
  .recipient,.subject{font-size:clamp(9px,3vw,21px)}
  .subject{margin-top:2.35%;margin-bottom:1.7%}
- table{font-size:clamp(8px,2.5vw,17px)}
- th,td{padding:1px 3px}
- th{height:4.2%}
- tr.mainrow td{height:8.25%}
- tr.blankrow td{height:2%}
- tr.totalrow td{height:4.2%}
+ .bill-table{font-size:clamp(8px,2.5vw,17px)}
+ .bill-table th,.bill-table td{padding:1px 3px}
+ .bill-table th{height:4.2%}
+ .bill-table .mainrow td{height:8.25%}
+ .bill-table .blankrow td{height:2%}
+ .bill-table .totalrow td{height:4.2%}
  .words{font-size:clamp(9px,2.65vw,18px);margin-top:1.35%}
- .signature{top:69.7%;right:10.95%;width:32%;font-size:clamp(9px,2.85vw,20px)}
+ .signature{top:69.7%;right:9.52%;width:32%;font-size:clamp(9px,2.85vw,20px)}
  .faith{margin-bottom:13mm}
- .bottom-rule{left:9.5%;right:9.5%;bottom:5.05%}
- .footer{left:9.5%;right:9.5%;bottom:3.7%;font-size:clamp(7px,1.8vw,13px)}
+ .footer-block{left:9.52%;right:9.52%;bottom:2.7%;height:3.1%}
+ .footer-text{font-size:clamp(7px,1.8vw,13px)}
 }
-@media(max-width:560px){header{padding:10px}.actions{width:100%}.actions .btn{flex:1;font-size:11px;padding:8px 5px}.editor{margin:0 0 8px;padding:11px;gap:9px}.workspace{padding:0 8px;gap:8px}.field label{font-size:11px}.field input,.field textarea{font-size:12px}}
-@page{size:A4;margin:0}
+@media(max-width:560px){
+ .topbar{padding:10px;align-items:flex-start;flex-direction:column}
+ .actions{width:100%}
+ .actions .btn{flex:1;padding:8px 5px;font-size:11px}
+ .layout{padding:0 8px;gap:8px}
+ .editor{padding:11px;gap:9px}
+ .field label{font-size:11px}
+ .field input,.field textarea{font-size:12px}
+}
+@page{size:A4 portrait;margin:0}
 @media print{
- html,body{width:210mm!important;height:297mm!important;min-height:0!important;max-height:297mm!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#fff!important}
- header,.editor,.preview-title{display:none!important}
- .workspace{display:block!important;width:210mm!important;max-width:none!important;margin:0!important;padding:0!important}
- .paper{position:relative!important;width:210mm!important;height:296mm!important;min-height:296mm!important;max-height:296mm!important;margin:0!important;box-shadow:none!important;aspect-ratio:auto!important;overflow:hidden!important;page-break-after:avoid!important;break-after:avoid!important;break-inside:avoid!important}
- .paper-inner{padding:15mm 23mm 0!important}
+ html,body{width:210mm!important;height:297mm!important;min-height:297mm!important;max-height:297mm!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#fff!important}
+ .topbar,.editor,.preview-title{display:none!important}
+ .layout{display:block!important;width:210mm!important;height:297mm!important;max-width:none!important;margin:0!important;padding:0!important}
+ .paper{display:block!important;position:relative!important;width:210mm!important;height:297mm!important;min-height:297mm!important;max-height:297mm!important;margin:0!important;padding:0!important;aspect-ratio:auto!important;overflow:hidden!important;box-shadow:none!important;break-after:avoid!important;page-break-after:avoid!important}
+ .paper-inner{position:absolute!important;inset:0!important;padding:15mm 20mm 0!important}
  .company{font-size:27pt!important}.address{font-size:12pt!important}.email{font-size:11.5pt!important}.mobile{font-size:12pt!important}
- .refdate{font-size:11pt!important;height:5mm!important}.bill-title{font-size:21pt!important;margin-top:14mm!important}
- .recipient,.subject{font-size:16pt!important}.subject{margin-top:7mm!important;margin-bottom:5mm!important}
- table{font-size:14pt!important}th{height:12.5mm!important}tr.mainrow td{height:24.5mm!important}tr.blankrow td{height:6mm!important}tr.totalrow td{height:12.5mm!important}
+ .refdate{height:5mm!important;font-size:11pt!important}
+ .bill-title{font-size:21pt!important;margin-top:14mm!important}
+ .recipient,.subject{font-size:16pt!important}
+ .subject{margin-top:7mm!important;margin-bottom:5mm!important}
+ .bill-table{font-size:14pt!important}
+ .bill-table th{height:12.5mm!important}
+ .bill-table .mainrow td{height:24.5mm!important}
+ .bill-table .blankrow td{height:6mm!important}
+ .bill-table .totalrow td{height:12.5mm!important}
  .words{font-size:15pt!important;margin-top:4mm!important}
- .signature{top:207mm!important;right:23mm!important;width:67mm!important;font-size:16pt!important}
- .bottom-rule{left:20mm!important;right:20mm!important;bottom:17mm!important}
- .footer{left:20mm!important;right:20mm!important;bottom:12.5mm!important;font-size:10pt!important}
+ .signature{top:207mm!important;right:20mm!important;width:67mm!important;font-size:16pt!important}
+ .footer-block{left:20mm!important;right:20mm!important;bottom:8mm!important;height:9mm!important}
+ .footer-text{font-size:10pt!important}
 }
 </style>
 </head>
 <body>
-<header>
- <div><h1>AHAD RENT-A-CAR — Bill Maker</h1><p>শুধু বিলের টেবিল ও In words সম্পাদনা করুন</p></div>
- <div class="actions"><button class="btn" onclick="saveBill()">সেভ করুন</button><button class="btn" onclick="loadBill()">বিল খুলুন</button><button class="btn" onclick="window.print()">PDF ডাউনলোড / প্রিন্ট</button></div>
+<header class="topbar">
+ <div><h1 class="brand-title">AHAD RENT-A-CAR — Bill Maker</h1><p class="brand-subtitle">শুধু বিলের টেবিল ও In words সম্পাদনা করুন</p></div>
+ <div class="actions">
+  <button class="btn" type="button" onclick="saveBill()">সেভ করুন</button>
+  <button class="btn" type="button" onclick="loadBill()">বিল খুলুন</button>
+  <button class="btn" type="button" onclick="window.print()">PDF ডাউনলোড / প্রিন্ট</button>
+ </div>
 </header>
-<main class="workspace">
- <section class="editor">
+<main class="layout">
+ <section class="editor" aria-label="Bill editor">
   <h2>বিলের টেবিল সম্পাদনা</h2>
   <div class="field"><label for="description">Description / গাড়ির বিবরণ</label><textarea id="description" oninput="render()" placeholder="গাড়ির বিবরণ লিখুন"></textarea></div>
   <div class="field"><label for="tableDate">Date / তারিখ</label><input id="tableDate" type="text" placeholder="DD/MM/YYYY" oninput="render()"></div>
@@ -110,40 +140,56 @@ tr.totalrow td{height:12.5mm;vertical-align:middle}
   </div>
   <div class="field"><label for="taka">Taka</label><input id="taka" inputmode="decimal" placeholder="0" oninput="render()"></div>
   <div class="field"><label for="total">Total Tk.</label><input id="total" inputmode="decimal" placeholder="0" oninput="render()"></div>
-  <div class="field"><label for="wordsInput">In words</label><textarea id="wordsInput" placeholder="টাকার পরিমাণ কথায় লিখুন" oninput="render()"></textarea></div>
+  <div class="field"><label for="wordsInput">In words</label><textarea id="wordsInput" oninput="render()" placeholder="টাকার পরিমাণ কথায় লিখুন"></textarea></div>
  </section>
- <section>
+ <section class="preview">
   <p class="preview-title">বিলের প্রিভিউ</p>
-  <article class="paper"><div class="paper-inner">
-   <div class="company">AHAD RENT-A-CAR</div>
-   <div class="address">972 South Ebrahimour, Shimultola<br>Dhaka Cant., Dhaka-1206</div>
-   <div class="email">E-mail: <u>selimahamed783514@gmail.com</u></div>
-   <div class="mobile">Mobile: 01734278614</div>
-   <hr class="rule">
-   <div class="refdate"><span>Ref:</span><span>Date:</span></div>
-   <div class="bill-title">BILL</div>
-   <div class="recipient">To<br>Transport Officer<br>Debonair Group<br>House # 368, Road # 28<br>New DOHS Mohakhali, Dhaka</div>
-   <div class="subject">Subject. <b>BILL FOR DAILY BASIS.</b></div>
-   <table>
-    <thead><tr><th>Sl</th><th>Description</th><th>Date</th><th>Rate<br>(Per Day)</th><th>Day</th><th>Taka</th></tr></thead>
-    <tbody><tr class="mainrow"><td>1.</td><td class="desc" id="pDescription"></td><td class="date" id="pDate"></td><td class="rate" id="pRate"></td><td class="day" id="pDay"></td><td class="taka" id="pTaka"></td></tr><tr class="blankrow"><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
-    <tfoot><tr class="totalrow"><td colspan="4" class="total-label">Total Tk.</td><td class="day"></td><td class="taka" id="pTotal"></td></tr></tfoot>
-   </table>
-   <div class="words">In words: <span id="pWords"></span></div>
-   <div class="signature"><div class="faith">Yours Faithfully</div><div class="sign-name">Md. Selim Rahman</div><div>Proprietor</div><div>Mob: 01734278614</div></div>
-   <hr class="bottom-rule"><div class="footer">Proprietor: Selim Ahamed</div>
-  </div></article>
+  <article class="paper">
+   <div class="paper-inner">
+    <div class="company">AHAD RENT-A-CAR</div>
+    <div class="address">972 South Ebrahimour, Shimultola<br>Dhaka Cant., Dhaka-1206</div>
+    <div class="email">E-mail: <u>selimahamed783514@gmail.com</u></div>
+    <div class="mobile">Mobile: 01734278614</div>
+    <hr class="header-rule">
+    <div class="refdate"><span>Ref:</span><span>Date:</span></div>
+    <div class="bill-title">BILL</div>
+    <div class="recipient">To<br>Transport Officer<br>Debonair Group<br>House # 368, Road # 28<br>New DOHS Mohakhali, Dhaka</div>
+    <div class="subject">Subject. <b>BILL FOR DAILY BASIS.</b></div>
+    <table class="bill-table">
+     <thead><tr><th>Sl</th><th>Description</th><th>Date</th><th>Rate<br>(Per Day)</th><th>Day</th><th>Taka</th></tr></thead>
+     <tbody>
+      <tr class="mainrow"><td>1.</td><td class="desc" id="pDescription"></td><td class="date" id="pDate"></td><td class="rate" id="pRate"></td><td class="day" id="pDay"></td><td class="taka" id="pTaka"></td></tr>
+      <tr class="blankrow"><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+     </tbody>
+     <tfoot><tr class="totalrow"><td colspan="4" class="total-label">Total Tk.</td><td class="day"></td><td class="taka" id="pTotal"></td></tr></tfoot>
+    </table>
+    <div class="words">In words: <span id="pWords"></span></div>
+    <div class="signature"><div class="faith">Yours Faithfully</div><div class="sign-name">Md. Selim Rahman</div><div>Proprietor</div><div>Mob: 01734278614</div></div>
+    <div class="footer-block"><hr class="footer-line"><div class="footer-text">Proprietor: Selim Ahamed</div></div>
+   </div>
+  </article>
  </section>
 </main>
 <script>
-const ids=["description","tableDate","rate","day","taka","total","wordsInput"];
-function render(){
- const map={description:"pDescription",tableDate:"pDate",rate:"pRate",day:"pDay",taka:"pTaka",total:"pTotal",wordsInput:"pWords"};
- ids.forEach(id=>document.getElementById(map[id]).textContent=document.getElementById(id).value);
+"use strict";
+const fields=["description","tableDate","rate","day","taka","total","wordsInput"];
+const targets={description:"pDescription",tableDate:"pDate",rate:"pRate",day:"pDay",taka:"pTaka",total:"pTotal",wordsInput:"pWords"};
+function render(){for(const id of fields){document.getElementById(targets[id]).textContent=document.getElementById(id).value;}}
+function saveBill(){
+ const data={};for(const id of fields)data[id]=document.getElementById(id).value;
+ try{localStorage.setItem("ahad_bill_table_v5",JSON.stringify(data));alert("বিল সেভ হয়েছে।");}
+ catch(e){alert("এই ব্রাউজারে সেভ করা যায়নি।");}
 }
-function saveBill(){const d={};ids.forEach(id=>d[id]=document.getElementById(id).value);localStorage.setItem("ahad_bill_table_v4",JSON.stringify(d));alert("বিল সেভ হয়েছে।")}
-function loadBill(){const s=localStorage.getItem("ahad_bill_table_v4");if(!s){alert("সেভ করা বিল পাওয়া যায়নি।");return}try{const d=JSON.parse(s);ids.forEach(id=>document.getElementById(id).value=d[id]||"");render()}catch(e){alert("বিল খোলা যায়নি।")}}
+function loadBill(){
+ let raw;try{raw=localStorage.getItem("ahad_bill_table_v5");}catch(e){}
+ if(!raw){alert("সেভ করা বিল পাওয়া যায়নি।");return;}
+ try{const data=JSON.parse(raw);for(const id of fields)document.getElementById(id).value=data[id]||"";render();}
+ catch(e){alert("সেভ করা বিল খোলা যায়নি।");}
+}
 render();
-if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+if("serviceWorker" in navigator && location.protocol==="https:"){
+ window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
 </script>
-</body></html>
+</body>
+</html>
