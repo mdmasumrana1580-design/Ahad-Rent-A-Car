@@ -13,22 +13,23 @@ header h1{font-size:19px;margin:0}header p{font-size:11px;margin:4px 0 0;color:#
 .editor{max-width:850px;margin:14px auto 8px;padding:13px;background:white;border:1px solid #dce2ec;border-radius:11px}
 .editor h2{font-size:15px;margin:0 0 10px}.fields{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:9px}.field label{display:block;font-size:11px;font-weight:bold;margin-bottom:4px;color:#475467}.field input{width:100%;border:1px solid #cfd8e6;border-radius:7px;padding:9px;font:14px Arial,sans-serif;min-width:0}.words{margin-top:9px}
 .hint{max-width:850px;margin:0 auto 8px;padding:0 12px;color:#667085;font-size:11px}
-.paper{width:210mm;min-height:297mm;margin:10px auto;background:#fff;box-shadow:0 4px 20px #17203317;padding:10mm 11mm 7mm;color:#111;font-family:"Times New Roman",Georgia,serif}
-.bill-head{text-align:center;color:#174b9b}.company{font-weight:bold;font-size:27pt;letter-spacing:.5px;line-height:1.12}.company-address{font-size:11pt;line-height:1.22;color:#111;margin-top:2px}.company-email{font-size:10pt;color:#111}.company-email span{text-decoration:underline;color:#174b9b}.company-mobile{font-size:10pt;font-weight:bold;color:#111}.blue-line{border:0;border-top:2px solid #3972c4;margin:0}
-.ref-date{display:flex;justify-content:space-between;font-size:10pt;min-height:20px}
-.bill-title{text-align:center;font-size:19pt;font-weight:bold;text-decoration:underline;margin-top:39mm}
-.to-block{font-size:14pt;line-height:1.24;white-space:pre-line;margin-top:1px}
-.subject{font-size:14pt;margin:8mm 0 5mm}.subject b{text-decoration:underline}
-table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:12pt}th,td{border:1px solid #222;padding:5px 6px;vertical-align:top}th{text-align:center;font-weight:bold;line-height:1.15;height:12mm}
+.paper{width:210mm;height:297mm;min-height:297mm;margin:10px auto;background:#fff;box-shadow:0 4px 20px #17203317;padding:15mm 20mm 0;color:#111;font-family:"Times New Roman",Georgia,serif;position:relative;overflow:hidden}
+.bill-head{text-align:center;color:#174b9b}.company{font-weight:bold;font-size:34pt;letter-spacing:.4px;line-height:1.05}.company-address{font-size:12pt;line-height:1.18;color:#111;margin-top:1mm}.company-email{font-size:11pt;color:#111}.company-email span{text-decoration:underline;color:#174b9b}.company-mobile{font-size:11pt;font-weight:bold;color:#111}
+.blue-line{border:0;border-top:1.2pt solid #3972c4;margin:0}
+.ref-date{display:flex;justify-content:space-between;font-size:11pt;min-height:5mm;margin-top:0}
+.bill-title{text-align:center;font-size:22pt;font-weight:bold;text-decoration:underline;margin-top:15mm}
+.to-block{font-size:16pt;line-height:1.22;white-space:pre-line;margin-top:0}
+.subject{font-size:16pt;margin:7mm 0 5mm}.subject b{text-decoration:underline}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:14pt;margin-top:0}th,td{border:1px solid #222;padding:4px 5px;vertical-align:top}th{text-align:center;font-weight:bold;line-height:1.12;height:12mm}
 td.sl{width:7%;text-align:left}td.description{width:33%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.15}td.date{width:19%;text-align:center}td.rate{width:16%;text-align:center}td.day{width:10%;text-align:center}td.taka{width:15%;text-align:right;white-space:nowrap}
 tr.data-row td{height:24mm}tr.blank-row td{height:6mm}.total-row td{height:12mm}.total-label{text-align:right;font-weight:bold;vertical-align:middle}.total-row .day,.total-row .taka{vertical-align:middle}
-.words-line{text-align:center;font-size:13pt;margin-top:5mm;min-height:24px}
-.signature{width:245px;margin:25mm 0 0 auto;font-size:13pt;line-height:1.25}.faith{text-align:right;margin-bottom:13mm}.signature .name{font-weight:bold}
-.bottom-line{border:0;border-top:2px solid #3972c4;margin-top:27mm}.footer{text-align:center;font-size:9pt;margin-top:0}
-@media(max-width:850px){.paper{width:100%;min-height:0;padding:25px 18px}.company{font-size:26px}.company-address,.company-email,.company-mobile{font-size:11px}.bill-title{margin-top:35px;font-size:22px}.to-block,.subject{font-size:14px}.subject{margin:19px 0 14px}table{font-size:11px}th,td{padding:4px 3px}th{height:36px}tr.data-row td{height:86px}.words-line{font-size:13px}.signature{font-size:14px;margin-top:65px}.faith{margin-bottom:35px}.bottom-line{margin-top:75px}}
+.words-line{text-align:center;font-size:15pt;margin-top:4mm;min-height:7mm}
+.signature{width:67mm;margin:24mm 0 0 auto;font-size:16pt;line-height:1.2}.faith{text-align:right;margin-bottom:13mm}.signature .name{font-weight:bold}
+.bottom-line{border:0;border-top:1.2pt solid #3972c4;position:absolute;left:20mm;right:20mm;bottom:15mm;margin:0}.footer{position:absolute;left:20mm;right:20mm;bottom:11mm;text-align:center;font-size:10pt;margin:0}
+@media(max-width:850px){.paper{width:100%;height:auto;min-height:0;overflow:visible;padding:24px 18px 75px}.company{font-size:29px}.company-address,.company-email,.company-mobile{font-size:11px}.bill-title{margin-top:42px;font-size:22px}.to-block,.subject{font-size:14px}.subject{margin:32px 0 18px}table{font-size:11px}th,td{padding:4px 3px}th{height:36px}tr.data-row td{height:86px}.words-line{font-size:13px}.signature{font-size:14px;margin-top:65px}.faith{margin-bottom:35px}.bottom-line{position:static;margin-top:75px}.footer{position:static;margin-top:0}}
 @media(max-width:650px){header{padding:11px}.actions{width:100%}.actions .btn{flex:1;padding:8px 5px;font-size:11px}.editor{margin:10px}.fields{grid-template-columns:1fr 1fr}.fields .wide{grid-column:1/-1}}
 @page{size:A4;margin:0}
-@media print{body{background:#fff}header,.editor,.hint{display:none!important}.paper{width:210mm;height:297mm;max-width:none;min-height:297mm;margin:0;box-shadow:none;padding:10mm 11mm 7mm;page-break-after:avoid}}
+@media print{html,body{width:210mm;height:297mm;margin:0!important;padding:0!important;background:#fff!important}header,.editor,.hint{display:none!important}.paper{width:210mm!important;height:297mm!important;min-height:297mm!important;max-width:none!important;margin:0!important;box-shadow:none!important;padding:15mm 20mm 0!important;overflow:hidden!important;page-break-after:avoid!important;break-after:avoid!important}.bottom-line{position:absolute!important;left:20mm!important;right:20mm!important;bottom:15mm!important;margin:0!important}.footer{position:absolute!important;left:20mm!important;right:20mm!important;bottom:11mm!important;margin:0!important}}
 </style></head>
 <body>
 <header><div><h1>AHAD RENT-A-CAR — Bill Maker</h1><p>শুধু বিলের টেবিল ও In words সম্পাদনা করুন</p></div><div class="actions"><button class="btn white" onclick="saveBill()">সেভ করুন</button><button class="btn white" onclick="loadBill()">বিল খুলুন</button><button class="btn" onclick="window.print()">PDF ডাউনলোড / প্রিন্ট</button></div></header>
