@@ -1,0 +1,15 @@
+{
+  "name": "AHAD RENT-A-CAR Bill Maker",
+  "short_name": "AHAD Bill",
+  "description": "Create, edit, save and print AHAD RENT-A-CAR bills.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#edf1f7",
+  "theme_color": "#174b9b",
+  "icons": [
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}
