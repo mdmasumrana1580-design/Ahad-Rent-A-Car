@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#174b9b">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icons/icon-192.png">
 <title>AHAD RENT-A-CAR - Bill Maker</title>
 <style>
 *{box-sizing:border-box}
@@ -80,10 +78,10 @@ tr.totalrow td{height:12.5mm;vertical-align:middle}
 @media(max-width:560px){header{padding:10px}.actions{width:100%}.actions .btn{flex:1;font-size:11px;padding:8px 5px}.editor{margin:0 0 8px;padding:11px;gap:9px}.workspace{padding:0 8px;gap:8px}.field label{font-size:11px}.field input,.field textarea{font-size:12px}}
 @page{size:A4;margin:0}
 @media print{
- html,body{width:210mm!important;height:297mm!important;margin:0!important;padding:0!important;background:#fff!important}
+ html,body{width:210mm!important;height:297mm!important;min-height:0!important;max-height:297mm!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#fff!important}
  header,.editor,.preview-title{display:none!important}
  .workspace{display:block!important;width:210mm!important;max-width:none!important;margin:0!important;padding:0!important}
- .paper{width:210mm!important;height:297mm!important;min-height:297mm!important;margin:0!important;box-shadow:none!important;aspect-ratio:auto!important;overflow:hidden!important;page-break-after:avoid!important;break-after:avoid!important}
+ .paper{position:relative!important;width:210mm!important;height:296mm!important;min-height:296mm!important;max-height:296mm!important;margin:0!important;box-shadow:none!important;aspect-ratio:auto!important;overflow:hidden!important;page-break-after:avoid!important;break-after:avoid!important;break-inside:avoid!important}
  .paper-inner{padding:15mm 23mm 0!important}
  .company{font-size:27pt!important}.address{font-size:12pt!important}.email{font-size:11.5pt!important}.mobile{font-size:12pt!important}
  .refdate{font-size:11pt!important;height:5mm!important}.bill-title{font-size:21pt!important;margin-top:14mm!important}
@@ -91,8 +89,8 @@ tr.totalrow td{height:12.5mm;vertical-align:middle}
  table{font-size:14pt!important}th{height:12.5mm!important}tr.mainrow td{height:24.5mm!important}tr.blankrow td{height:6mm!important}tr.totalrow td{height:12.5mm!important}
  .words{font-size:15pt!important;margin-top:4mm!important}
  .signature{top:207mm!important;right:23mm!important;width:67mm!important;font-size:16pt!important}
- .bottom-rule{left:20mm!important;right:20mm!important;bottom:15mm!important}
- .footer{left:20mm!important;right:20mm!important;bottom:11mm!important;font-size:10pt!important}
+ .bottom-rule{left:20mm!important;right:20mm!important;bottom:17mm!important}
+ .footer{left:20mm!important;right:20mm!important;bottom:12.5mm!important;font-size:10pt!important}
 }
 </style>
 </head>
@@ -143,8 +141,8 @@ function render(){
  const map={description:"pDescription",tableDate:"pDate",rate:"pRate",day:"pDay",taka:"pTaka",total:"pTotal",wordsInput:"pWords"};
  ids.forEach(id=>document.getElementById(map[id]).textContent=document.getElementById(id).value);
 }
-function saveBill(){const d={};ids.forEach(id=>d[id]=document.getElementById(id).value);localStorage.setItem("ahad_bill_table_v3",JSON.stringify(d));alert("বিল সেভ হয়েছে।")}
-function loadBill(){const s=localStorage.getItem("ahad_bill_table_v3");if(!s){alert("সেভ করা বিল পাওয়া যায়নি।");return}try{const d=JSON.parse(s);ids.forEach(id=>document.getElementById(id).value=d[id]||"");render()}catch(e){alert("বিল খোলা যায়নি।")}}
+function saveBill(){const d={};ids.forEach(id=>d[id]=document.getElementById(id).value);localStorage.setItem("ahad_bill_table_v4",JSON.stringify(d));alert("বিল সেভ হয়েছে।")}
+function loadBill(){const s=localStorage.getItem("ahad_bill_table_v4");if(!s){alert("সেভ করা বিল পাওয়া যায়নি।");return}try{const d=JSON.parse(s);ids.forEach(id=>document.getElementById(id).value=d[id]||"");render()}catch(e){alert("বিল খোলা যায়নি।")}}
 render();
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
